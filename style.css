@@ -1,0 +1,423 @@
+/* style.css - Website About Me Dhafin Faikar Rachman */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #0d1310;
+    color: #ecece4;
+    line-height: 1.7;
+}
+
+a {
+    color: #8fb996;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #c8e6cb;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    background-color: #111813;
+    border-bottom: 1px solid #2b3a30;
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+nav .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    font-family: 'Courier New', monospace;
+    font-size: 17px;
+    font-weight: bold;
+    color: #ecece4;
+    letter-spacing: 2px;
+}
+
+nav .logo span {
+    color: #d9a35c;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+}
+
+nav ul li a {
+    color: #a3afa6;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+nav ul li a:hover {
+    color: #ecece4;
+}
+
+/* ===== HERO ===== */
+.hero {
+    padding: 90px 0 80px;
+    background-color: #0d1310;
+}
+
+.label {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8fb996;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background-color: #8fb996;
+}
+
+.hero h1 {
+    font-size: 58px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #a3afa6;
+    max-width: 600px;
+    margin-bottom: 28px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #2b3a30;
+    color: #a3afa6;
+}
+
+.badge.green {
+    border-color: #4a7c59;
+    color: #c8e6cb;
+    background-color: rgba(143, 185, 150, 0.08);
+}
+
+.badge.amber {
+    border-color: #9a7848;
+    color: #d9a35c;
+    background-color: rgba(217, 163, 92, 0.08);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    padding: 65px 0;
+}
+
+.section.alt {
+    background-color: #111813;
+    border-top: 1px solid #2b3a30;
+    border-bottom: 1px solid #2b3a30;
+}
+
+.section-head {
+    margin-bottom: 32px;
+}
+
+.section-head h2 {
+    font-size: 34px;
+    color: #ffffff;
+    margin-top: 6px;
+}
+
+/* ===== PROFIL ===== */
+.profil {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.profil img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #2b3a30;
+}
+
+.profil p {
+    color: #a3afa6;
+    margin-bottom: 10px;
+}
+
+/* ===== TEXT FORMATTING ===== */
+strong { color: #ecece4; }
+em     { color: #c8e6cb; font-style: italic; }
+u      { text-decoration: none; border-bottom: 1px dashed #9a7848; }
+
+mark {
+    background-color: rgba(217, 163, 92, 0.15);
+    color: #d9a35c;
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+/* ===== TABEL ===== */
+.table-box {
+    border: 1px solid #2b3a30;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.table-box .table-title {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #a3afa6;
+    padding: 10px 18px;
+    background-color: #1f2b22;
+    border-bottom: 1px solid #2b3a30;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th, td {
+    padding: 13px 18px;
+    text-align: left;
+    border-bottom: 1px solid #2b3a30;
+    vertical-align: top;
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th {
+    border-bottom: none;
+}
+
+thead th {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8fb996;
+    background-color: #1f2b22;
+}
+
+tbody th {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #a3afa6;
+    white-space: nowrap;
+    width: 30%;
+}
+
+tbody tr:hover {
+    background-color: rgba(143, 185, 150, 0.04);
+}
+
+/* ===== CARDS ===== */
+.cards {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 220px;
+    border: 1px solid #2b3a30;
+    background-color: #17211a;
+    border-radius: 6px;
+    padding: 22px;
+}
+
+.card .num {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #a3afa6;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.card h3 {
+    font-size: 17px;
+    color: #ecece4;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #a3afa6;
+    margin-bottom: 14px;
+}
+
+.card a {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #8fb996;
+}
+
+/* ===== HOBBY BLOCKS ===== */
+.hobby {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid #2b3a30;
+}
+
+.hobby:last-child {
+    border-bottom: none;
+}
+
+.hobby .num {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #d9a35c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 100px;
+    padding-top: 3px;
+}
+
+.hobby h3 {
+    font-size: 18px;
+    color: #ecece4;
+    margin-bottom: 8px;
+}
+
+.hobby p {
+    font-size: 15px;
+    color: #a3afa6;
+    margin-bottom: 8px;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.gallery figure {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #2b3a30;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #17211a;
+}
+
+.gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery figcaption {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: #a3afa6;
+    padding: 8px 12px;
+    letter-spacing: 1px;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+    padding: 65px 0 48px;
+    border-bottom: 1px solid #2b3a30;
+    background-color: #0d1310;
+}
+
+.page-header h1 {
+    font-size: 44px;
+    color: #ffffff;
+    margin-top: 6px;
+    margin-bottom: 14px;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #a3afa6;
+    max-width: 620px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    border-top: 1px solid #2b3a30;
+    padding: 30px 0;
+    margin-top: 10px;
+}
+
+footer .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #a3afa6;
+}
+
+footer span.dot {
+    color: #d9a35c;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+    .hero h1       { font-size: 38px; }
+    .page-header h1 { font-size: 30px; }
+
+    nav ul {
+        gap: 14px;
+    }
+
+    .profil { grid-template-columns: 1fr; }
+    .profil img    { width: 120px; height: 120px; }
+    .hobby         { flex-direction: column; gap: 6px; }
+    .hobby .num    { min-width: unset; }
+    .cards         { flex-direction: column; }
+    .gallery       { flex-direction: column; }
+
+    thead th, tbody th, td { font-size: 13px; padding: 10px 12px; }
+}
