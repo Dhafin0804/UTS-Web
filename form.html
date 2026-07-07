@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Rencana Trip - W.I.P.</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== FORM STYLES ===== */
+        .form-box {
+            background-color: #17211a;
+            border: 1px solid #2b3a30;
+            border-radius: 6px;
+            padding: 32px;
+            max-width: 640px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #8fb996;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background-color: #0d1310;
+            border: 1px solid #2b3a30;
+            border-radius: 4px;
+            color: #ecece4;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            padding: 10px 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #8fb996;
+        }
+
+        .form-group input:invalid:not(:placeholder-shown),
+        .form-group textarea:invalid:not(:placeholder-shown) {
+            border-color: #c0392b;
+        }
+
+        .form-group select option {
+            background-color: #17211a;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #a3afa6;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn-submit {
+            background-color: #2d6a4f;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 12px 28px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-submit:hover {
+            background-color: #3a8a65;
+        }
+
+        .btn-reset {
+            background-color: transparent;
+            color: #a3afa6;
+            border: 1px solid #2b3a30;
+            border-radius: 4px;
+            padding: 12px 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 6px;
+            margin-left: 10px;
+        }
+
+        .btn-reset:hover {
+            border-color: #8fb996;
+            color: #ecece4;
+        }
+
+        /* ===== SUKSES BANNER ===== */
+        .alert-success {
+            display: none;
+            background-color: rgba(143, 185, 150, 0.12);
+            border: 1px solid #4a7c59;
+            border-radius: 4px;
+            color: #c8e6cb;
+            padding: 14px 18px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
+
+        /* ===== RIWAYAT DATA ===== */
+        .riwayat-box {
+            margin-top: 50px;
+        }
+
+        .riwayat-item {
+            background-color: #17211a;
+            border: 1px solid #2b3a30;
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin-bottom: 14px;
+        }
+
+        .riwayat-item h4 {
+            color: #c8e6cb;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .riwayat-item p {
+            font-size: 14px;
+            color: #a3afa6;
+            margin-bottom: 5px;
+        }
+
+        .riwayat-item p strong {
+            color: #ecece4;
+        }
+
+        .riwayat-empty {
+            color: #a3afa6;
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        .btn-hapus {
+            background: none;
+            border: 1px solid #2b3a30;
+            color: #a3afa6;
+            border-radius: 4px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-hapus:hover {
+            border-color: #c0392b;
+            color: #e74c3c;
+        }
+
+        @media (max-width: 600px) {
+            .form-row { flex-direction: column; gap: 0; }
+            .form-box  { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container nav-inner">
+        <div class="logo">W<span>.</span>I<span>.</span>P <small ></small></div>
+        <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="hobi.html">Hobi</a></li>
+            <li><a href="lainnya.html">Lainnya</a></li>
+            <li><a href="form.html">Form</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="page-header">
+    <div class="container">
+        <p class="label">Form &mdash; Rencana Trip</p>
+        <h1>Catat Trip Berikutnya.</h1>
+        <p>Isi form di bawah untuk mencatat rencana perjalanan atau pendakian berikutnya.
+        Data akan <strong>tersimpan otomatis</strong> dan tidak hilang meski halaman di-refresh.</p>
+    </div>
+</div>
+
+<div class="section">
+    <div class="container">
+
+        <!-- Alert sukses -->
+        <div class="alert-success" id="alertSukses">
+            &#x2713; &nbsp;Data berhasil disimpan! Rencana trip kamu sudah tercatat di bawah.
+        </div>
+
+        <!-- FORM -->
+        <div class="form-box">
+            <form id="formTrip" novalidate>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap *</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama kamu"
+                           required minlength="3">
+                    <small>Minimal 3 karakter.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" placeholder="contoh@email.com"
+                           required>
+                    <small>Format email harus valid.</small>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="destinasi">Destinasi *</label>
+                        <select id="destinasi" name="destinasi" required>
+                            <option value="">-- Pilih destinasi --</option>
+                            <option value="Gunung">Gunung / Pendakian</option>
+                            <option value="Camping Ground">Camping Ground</option>
+                            <option value="Pantai">Pantai</option>
+                            <option value="Hutan">Hutan / Jungle</option>
+                            <option value="Road Trip">Road Trip / Touring</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlahOrang">Jumlah Orang *</label>
+                        <input type="number" id="jumlahOrang" name="jumlahOrang"
+                               placeholder="contoh: 5" required min="1" max="50">
+                        <small>Maks. 50 orang.</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Rencana *</label>
+                    <input type="date" id="tanggal" name="tanggal" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatan">Catatan / Perlengkapan</label>
+                    <textarea id="catatan" name="catatan"
+                              placeholder="Tulis catatan, perlengkapan yang perlu dibawa, atau rencana singkat..."></textarea>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn-submit">Simpan Rencana</button>
+                    <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- RIWAYAT -->
+        <div class="riwayat-box">
+            <div class="section-head">
+                <p class="label">Tersimpan</p>
+                <h2>Riwayat rencana trip.</h2>
+            </div>
+            <div id="riwayatList">
+                <p class="riwayat-empty">Belum ada data tersimpan.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="container foot-inner">
+        <span>Dhafin Faikar Rachman <span class="dot">&middot;</span> Computer Science, Cakrawala University</span>
+        <span>build: W.I.P <span class="dot"></span></span>
+    </div>
+</footer>
+
+<script>
+    // ===== Isi ulang form dari localStorage saat halaman dibuka =====
+    window.addEventListener('DOMContentLoaded', function () {
+        // Isi form terakhir (draft)
+        var draft = localStorage.getItem('tripDraft');
+        if (draft) {
+            var data = JSON.parse(draft);
+            document.getElementById('nama').value        = data.nama        || '';
+            document.getElementById('email').value       = data.email       || '';
+            document.getElementById('destinasi').value   = data.destinasi   || '';
+            document.getElementById('jumlahOrang').value = data.jumlahOrang || '';
+            document.getElementById('tanggal').value     = data.tanggal     || '';
+            document.getElementById('catatan').value     = data.catatan     || '';
+        }
+
+        // Tampilkan riwayat tersimpan
+        tampilkanRiwayat();
+
+        // Simpan draft setiap ada perubahan
+        var inputs = document.querySelectorAll('#formTrip input, #formTrip select, #formTrip textarea');
+        inputs.forEach(function (el) {
+            el.addEventListener('input', simpanDraft);
+        });
+    });
+
+    // ===== Simpan draft ke localStorage setiap ada input =====
+    function simpanDraft() {
+        var draft = {
+            nama:        document.getElementById('nama').value,
+            email:       document.getElementById('email').value,
+            destinasi:   document.getElementById('destinasi').value,
+            jumlahOrang: document.getElementById('jumlahOrang').value,
+            tanggal:     document.getElementById('tanggal').value,
+            catatan:     document.getElementById('catatan').value
+        };
+        localStorage.setItem('tripDraft', JSON.stringify(draft));
+    }
+
+    // ===== Submit form =====
+    document.getElementById('formTrip').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Validasi manual
+        var nama        = document.getElementById('nama').value.trim();
+        var email       = document.getElementById('email').value.trim();
+        var destinasi   = document.getElementById('destinasi').value;
+        var jumlahOrang = document.getElementById('jumlahOrang').value;
+        var tanggal     = document.getElementById('tanggal').value;
+
+        if (nama.length < 3) {
+            alert('Nama minimal 3 karakter!');
+            document.getElementById('nama').focus();
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            alert('Format email tidak valid!');
+            document.getElementById('email').focus();
+            return;
+        }
+        if (destinasi === '') {
+            alert('Pilih destinasi terlebih dahulu!');
+            document.getElementById('destinasi').focus();
+            return;
+        }
+        if (jumlahOrang < 1 || jumlahOrang > 50) {
+            alert('Jumlah orang harus antara 1 sampai 50!');
+            document.getElementById('jumlahOrang').focus();
+            return;
+        }
+        if (tanggal === '') {
+            alert('Tanggal rencana wajib diisi!');
+            document.getElementById('tanggal').focus();
+            return;
+        }
+
+        // Buat objek data
+        var data = {
+            id:          Date.now(),
+            nama:        nama,
+            email:       email,
+            destinasi:   destinasi,
+            jumlahOrang: jumlahOrang,
+            tanggal:     tanggal,
+            catatan:     document.getElementById('catatan').value.trim()
+        };
+
+        // Ambil riwayat yang sudah ada, tambahkan data baru
+        var riwayat = JSON.parse(localStorage.getItem('tripRiwayat') || '[]');
+        riwayat.push(data);
+        localStorage.setItem('tripRiwayat', JSON.stringify(riwayat));
+
+        // Hapus draft
+        localStorage.removeItem('tripDraft');
+
+        // Reset form
+        document.getElementById('formTrip').reset();
+
+        // Tampilkan sukses
+        var alert = document.getElementById('alertSukses');
+        alert.style.display = 'block';
+        setTimeout(function () { alert.style.display = 'none'; }, 4000);
+
+        // Refresh riwayat
+        tampilkanRiwayat();
+    });
+
+    // ===== Tampilkan riwayat dari localStorage =====
+    function tampilkanRiwayat() {
+        var riwayat = JSON.parse(localStorage.getItem('tripRiwayat') || '[]');
+        var container = document.getElementById('riwayatList');
+
+        if (riwayat.length === 0) {
+            container.innerHTML = '<p class="riwayat-empty">Belum ada data tersimpan.</p>';
+            return;
+        }
+
+        var html = '';
+        // Tampilkan dari yang terbaru
+        for (var i = riwayat.length - 1; i >= 0; i--) {
+            var item = riwayat[i];
+            var tgl  = item.tanggal ? new Date(item.tanggal).toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }) : '-';
+            html += '<div class="riwayat-item">';
+            html += '<h4>' + item.destinasi + ' &mdash; ' + tgl + '</h4>';
+            html += '<p><strong>Nama:</strong> ' + item.nama + '</p>';
+            html += '<p><strong>Email:</strong> ' + item.email + '</p>';
+            html += '<p><strong>Jumlah orang:</strong> ' + item.jumlahOrang + ' orang</p>';
+            if (item.catatan) {
+                html += '<p><strong>Catatan:</strong> ' + item.catatan + '</p>';
+            }
+            html += '<button class="btn-hapus" onclick="hapusItem(' + item.id + ')">Hapus</button>';
+            html += '</div>';
+        }
+        container.innerHTML = html;
+    }
+
+    // ===== Hapus satu item =====
+    function hapusItem(id) {
+        var riwayat = JSON.parse(localStorage.getItem('tripRiwayat') || '[]');
+        riwayat = riwayat.filter(function (item) { return item.id !== id; });
+        localStorage.setItem('tripRiwayat', JSON.stringify(riwayat));
+        tampilkanRiwayat();
+    }
+
+    // ===== Reset form + draft =====
+    function resetForm() {
+        document.getElementById('formTrip').reset();
+        localStorage.removeItem('tripDraft');
+    }
+</script>
+
+</body>
+</html>
